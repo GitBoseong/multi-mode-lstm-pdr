@@ -6,7 +6,7 @@ A single LSTM model reconstructs a relative 2D walking trajectory from smartphon
 
 ## Final experiment files
 
-`main` includes the datasets, model checkpoints, and Python implementation from the final `data_split` snapshot. For that experiment, start with **main_v3.ipynb** for training or **predictPath.ipynb** for inference. Both use the Tester 1 recordings by default. The dataset inspection notebook also lists recordings from Testers 2–4. [Training](notebooks/data_split/main_v3.ipynb) · [Inference](notebooks/data_split/predictPath.ipynb) · [Dataset inspection](notebooks/data_split/learningDataChecker.ipynb) · [Original snapshot](https://github.com/GitBoseong/multi-mode-lstm-pdr/tree/f17d572)
+`main` includes the four testers' PDR recordings, model checkpoints, and Python implementation from the final `data_split` snapshot. For that experiment, start with **main_v3.ipynb** for training or **predictPath.ipynb** for inference. Both use the Tester 1 recordings by default. The dataset inspection notebook also lists recordings from Testers 2–4. [Training](notebooks/data_split/main_v3.ipynb) · [Inference](notebooks/data_split/predictPath.ipynb) · [Dataset inspection](notebooks/data_split/learningDataChecker.ipynb) · [Original snapshot](https://github.com/GitBoseong/multi-mode-lstm-pdr/tree/f17d572)
 
 | Recording directory | CSV files |
 | --- | ---: |
@@ -14,7 +14,7 @@ A single LSTM model reconstructs a relative 2D walking trajectory from smartphon
 | [Tester 2](data/tester2/) | 33 |
 | [Tester 3](data/tester3/) | 30 |
 | [Tester 4](data/tester4/) | 25 |
-| [SC_AI-PDR_data](data/SC_AI-PDR_data/) | 20 |
+| **Total** | **268** |
 
 For the published indoor evaluation, use the paper notebooks listed below. These use the preprocessing and trajectory code in `src/paper/` and the released LSTM checkpoint. The reported 18 cases refer to the indoor recordings selected by the paper prediction notebook. [Paper prediction notebook](notebooks/predict_trajectory.ipynb)
 
@@ -42,11 +42,9 @@ Use Python 3.8 and launch Jupyter from the repository root. Open the notebook yo
 ```bash
 git clone https://github.com/GitBoseong/multi-mode-lstm-pdr.git
 cd multi-mode-lstm-pdr
-python -m pip install tensorflow==2.10.0 scikit-learn==1.3.2 numpy==1.24.4 pandas scipy pyproj matplotlib joblib h5py pillow opencv-python==4.11.0.86 notebook
+python -m pip install tensorflow==2.10.0 scikit-learn==1.3.2 numpy==1.24.4 pandas scipy pyproj matplotlib joblib h5py pillow notebook
 python -m notebook
 ```
-
-The `data_split` directory also contains earlier experiments. In particular, `main_v2.ipynb` calls the historical `load_and_preprocess_all_in_one` API, and `figmaker.ipynb` expects an older checkpoint layout and scaler interface. [Experiment notebooks](notebooks/data_split/)
 
 ### Paper notebooks
 
@@ -65,7 +63,7 @@ The `data_split` directory also contains earlier experiments. In particular, `ma
 | --- | --- |
 | [`notebooks/`](notebooks/) | Paper workflows and the original experiments under [`data_split/`](notebooks/data_split/) |
 | [`src/`](src/) | Final experiment code, shared model trainer, and paper-specific preprocessing and prediction under [`paper/`](src/paper/) |
-| [`data/`](data/) | Recordings from four testers and the SC_AI-PDR dataset |
+| [`data/`](data/) | PDR recordings from four testers |
 | [`saved_models/`](saved_models/) | LSTM checkpoint, fitted scalers, and additional checkpoint/scaler pairs |
 | [`assets/floorplans/`](assets/floorplans/) | Floor plan image and its calibration file |
 | [`results/`](results/) | Reference paths, LSTM predictions, conventional PDR outputs, and figures |
