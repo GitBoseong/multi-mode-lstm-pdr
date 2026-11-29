@@ -13,7 +13,7 @@ A single LSTM model reconstructs a relative 2D walking trajectory from smartphon
 
 For paired recordings, the preprocessing code matches the nearest timestamps within 10 ms. Consecutive GNSS positions are projected into UTM Zone 52N to compute one-second distances. PCHIP interpolation supports distance aggregation over each 4-second window. The pitch-compensated vertical gyroscope rate is integrated over the same window to obtain the heading change.
 
-In the released data, swing and calling sessions use paired CSVs with the reference recording identified by the `_ref.csv` suffix. The training notebook uses a single recording per looking session for both inputs and labels. The released preprocessing code evaluates the interpolated distance sequence at 10 Hz and obtains pitch from the logged orientation quaternion. [Training notebook](train.ipynb) · [Preprocessing code](src/data_processor.py)
+In the released data, swing and calling sessions use paired CSVs with the reference recording identified by the `_ref.csv` suffix. The training notebook uses a single recording per looking session for both inputs and labels. The released preprocessing code evaluates the interpolated distance sequence at 10 Hz and obtains pitch from the logged orientation quaternion. [Training notebook](notebooks/train.ipynb) · [Preprocessing code](src/data_processor.py)
 
 ## One phone for inference
 
@@ -23,7 +23,7 @@ Inference uses the accelerometer and gyroscope of one smartphone. Windows advanc
 
 ## Run the notebooks
 
-Use Python 3.8 and run Jupyter from the repository root. The included model and scalers were saved with Keras 2.10.0 and scikit-learn 1.3.2, respectively.
+Use Python 3.8 and launch Jupyter from the repository root. Open the notebook you want under `notebooks/` and run its cells in order. The included model and scalers were saved with Keras 2.10.0 and scikit-learn 1.3.2, respectively.
 
 ```bash
 git clone https://github.com/GitBoseong/multi-mode-lstm-pdr.git
@@ -34,13 +34,23 @@ python -m notebook
 
 | Notebook | What it does |
 | --- | --- |
-| [predictPath.ipynb](predictPath.ipynb) | Runs the bundled LSTM on the indoor test recordings and saves trajectories under `results/predicted_trajectory/`. Keep the [model](saved_models/LSTM64_32_b512.h5) and its [scalers](saved_models/LSTM64_32_b512.joblib) together. |
-| [train.ipynb](train.ipynb) | Builds training windows and labels from the outdoor recordings, trains the LSTM, and saves a new model and scaler pair. To use the new model for inference, update `model_path` in the prediction notebook. |
-| [conv_PDR.ipynb](conv_PDR.ipynb) | Runs the conventional step-and-heading PDR baseline. |
-| [make_fig.ipynb](make_fig.ipynb) | Plots the saved reference, conventional PDR, and LSTM trajectories. |
-| [정량적분석.ipynb](%EC%A0%95%EB%9F%89%EC%A0%81%EB%B6%84%EC%84%9D.ipynb) | Computes final-position and cumulative-heading errors from the saved trajectories. |
+| [predict_trajectory.ipynb](notebooks/predict_trajectory.ipynb) | Runs the bundled LSTM on the indoor test recordings and saves trajectories under `results/predicted_trajectory/`. Keep the [model](saved_models/LSTM64_32_b512.h5) and its [scalers](saved_models/LSTM64_32_b512.joblib) together. |
+| [train.ipynb](notebooks/train.ipynb) | Builds training windows and labels from the outdoor recordings, trains the LSTM, and saves a new model and scaler pair in `saved_models/`. To use the new model for inference, update `model_path` in the prediction notebook. |
+| [conventional_pdr.ipynb](notebooks/conventional_pdr.ipynb) | Runs the conventional step-and-heading PDR baseline and writes trajectories under `results/conv/`. |
+| [plot_floor_maps.ipynb](notebooks/plot_floor_maps.ipynb) | Overlays the reference, conventional PDR, and LSTM paths on the floor plan. |
+| [compare_trajectories.ipynb](notebooks/compare_trajectories.ipynb) | Plots the saved trajectories in local metric coordinates. |
+| [evaluate_trajectories.ipynb](notebooks/evaluate_trajectories.ipynb) | Computes final-position and cumulative-heading errors from the saved trajectories and writes the summary to `results/analysis/`. |
 
-The [recordings](data/tester1/) contain outdoor training sessions and indoor test sessions. The [results](results/) contain reference paths, saved predictions, and conventional PDR outputs.
+## Repository layout
+
+| Directory | Contents |
+| --- | --- |
+| [`notebooks/`](notebooks/) | Training, inference, comparison, and evaluation workflows |
+| [`src/`](src/) | Data preprocessing, model training, and trajectory reconstruction |
+| [`data/tester1/`](data/tester1/) | Outdoor training recordings and indoor test recordings |
+| [`saved_models/`](saved_models/) | Bundled LSTM checkpoint and fitted scalers |
+| [`assets/floorplans/`](assets/floorplans/) | Floor plan image and its calibration file |
+| [`results/`](results/) | Reference paths, LSTM predictions, conventional PDR outputs, and figures |
 
 ## Indoor evaluation
 
